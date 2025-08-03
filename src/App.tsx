@@ -26,7 +26,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-800">
+    <div className="min-h-screen text-gray-800">
       <Header 
         isLoggedIn={isLoggedIn}
         user={user}
