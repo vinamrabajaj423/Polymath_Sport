@@ -26,9 +26,24 @@ const Hero: React.FC = () => {
             <div className="space-y-6">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#333333] leading-tight">
                 Explore personalized training across{' '}
-                <span className="text-[#2ECC71]">badminton</span>,{' '}
-                <span className="text-[#3498DB]">tennis</span>,{' '}
-                <span className="text-[#FFA500]">table tennis</span>, and more.
+                <a 
+                  href="#badminton" 
+                  className="text-[#2ECC71] hover:text-[#27ae60] underline decoration-2 underline-offset-4 hover:decoration-[#27ae60] transition-all duration-300 cursor-pointer"
+                >
+                  badminton
+                </a>,{' '}
+                <a 
+                  href="#tennis" 
+                  className="text-[#3498DB] hover:text-[#2980b9] underline decoration-2 underline-offset-4 hover:decoration-[#2980b9] transition-all duration-300 cursor-pointer"
+                >
+                  tennis
+                </a>,{' '}
+                <a 
+                  href="#table-tennis" 
+                  className="text-[#FFA500] hover:text-[#e6940e] underline decoration-2 underline-offset-4 hover:decoration-[#e6940e] transition-all duration-300 cursor-pointer"
+                >
+                  table tennis
+                </a>, and more.
               </h1>
               
               <div className="space-y-2">

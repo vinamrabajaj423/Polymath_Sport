@@ -5,55 +5,67 @@ import AppOverview from './components/AppOverview';
 import Features from './components/Features';
 import SportsModules from './components/SportsModules';
 import EventTracker from './components/EventTracker';
+import Dashboard from './components/Dashboard';
+import LoginPage from './components/LoginPage';
 import Footer from './components/Footer';
-import AuthModal from './components/AuthModal';
 
 function App() {
-  const [showAuthModal, setShowAuthModal] = useState(false);
-  const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState<{ name: string; email: string } | null>(null);
+  const [currentView, setCurrentView] = useState<'home' | 'dashboard' | 'login'>('home');
 
   const handleAuthSuccess = (userData: { name: string; email: string }) => {
     setIsLoggedIn(true);
     setUser(userData);
-    setShowAuthModal(false);
+    setCurrentView('dashboard'); // Redirect to dashboard after login
   };
 
   const handleLogout = () => {
     setIsLoggedIn(false);
     setUser(null);
+    setCurrentView('home'); // Redirect to home after logout
   };
 
   return (
     <div className="min-h-screen text-gray-800">
-      <Header 
-        isLoggedIn={isLoggedIn}
-        user={user}
-        onAuthClick={(mode) => {
-          setAuthMode(mode);
-          setShowAuthModal(true);
-        }}
-        onLogout={handleLogout}
-      />
-      
-      <main>
-        <Hero />
-        <AppOverview />
-        <Features />
-        <SportsModules />
-        {isLoggedIn && <EventTracker />}
-      </main>
-      
-      <Footer />
-      
-      {showAuthModal && (
-        <AuthModal
-          mode={authMode}
-          onClose={() => setShowAuthModal(false)}
-          onSuccess={handleAuthSuccess}
-          onToggleMode={() => setAuthMode(authMode === 'login' ? 'signup' : 'login')}
+      {currentView === 'login' ? (
+        <LoginPage 
+          onLoginSuccess={handleAuthSuccess}
+          onBackToHome={() => setCurrentView('home')}
         />
+      ) : (
+        <>
+          <Header 
+            isLoggedIn={isLoggedIn}
+            user={user}
+            onAuthClick={() => setCurrentView('login')}
+            onLogout={handleLogout}
+            onDashboardClick={() => setCurrentView('dashboard')}
+            onHomeClick={() => setCurrentView('home')}
+            currentView={currentView}
+          />
+          
+          <main>
+            {currentView === 'home' ? (
+              <>
+                <Hero />
+                <AppOverview />
+                <Features />
+                <SportsModules />
+                {isLoggedIn && <EventTracker />}
+              </>
+            ) : (
+              <Dashboard 
+                user={user} 
+                isLoggedIn={isLoggedIn} 
+                onLogout={handleLogout}
+                onHomeClick={() => setCurrentView('home')}
+              />
+            )}
+          </main>
+          
+          <Footer />
+        </>
       )}
     </div>
   );

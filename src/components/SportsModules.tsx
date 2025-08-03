@@ -71,7 +71,11 @@ const SportsModules: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {sports.map((sport, index) => (
-            <div key={index} className="space-y-6">
+            <div 
+              key={index} 
+              className="space-y-6"
+              id={sport.name.toLowerCase().replace(' ', '-')}
+            >
               {/* Sport Card */}
               <div
                 className={`bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:scale-105 ${
