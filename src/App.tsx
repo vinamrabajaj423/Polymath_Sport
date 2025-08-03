@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import AppOverview from './components/AppOverview';
-import Features from './components/Features';
 import SportsModules from './components/SportsModules';
-import EventTracker from './components/EventTracker';
+import AboutUs from './components/AboutUs';
+import Contact from './components/Contact';
 import Dashboard from './components/Dashboard';
 import LoginPage from './components/LoginPage';
 import Footer from './components/Footer';
@@ -49,10 +48,9 @@ function App() {
             {currentView === 'home' ? (
               <>
                 <Hero />
-                <AppOverview />
-                <Features />
                 <SportsModules />
-                {isLoggedIn && <EventTracker />}
+                <AboutUs />
+                <Contact />
               </>
             ) : (
               <Dashboard 

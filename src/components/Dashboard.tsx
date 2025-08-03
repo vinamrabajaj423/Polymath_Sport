@@ -16,7 +16,14 @@ import {
   MessageCircle,
   LogOut,
   X,
-  Home
+  Home,
+  Video,
+  Upload,
+  Play,
+  ExternalLink,
+  Users,
+  MapPin,
+  DollarSign
 } from 'lucide-react';
 
 interface DashboardProps {
@@ -26,7 +33,7 @@ interface DashboardProps {
   onHomeClick: () => void;
 }
 
-type DashboardSection = 'profile' | 'diet' | 'progress' | 'settings' | 'mentor';
+type DashboardSection = 'profile' | 'diet' | 'progress' | 'settings' | 'mentor' | 'video' | 'competitions';
 
 const Dashboard: React.FC<DashboardProps> = ({ user, isLoggedIn, onLogout, onHomeClick }) => {
   const [currentSection, setCurrentSection] = useState<DashboardSection>('profile');
@@ -40,6 +47,8 @@ const Dashboard: React.FC<DashboardProps> = ({ user, isLoggedIn, onLogout, onHom
     { id: 'profile', label: 'Profile', icon: User, color: 'text-blue-400' },
     { id: 'diet', label: 'Diet Suggestions', icon: Apple, color: 'text-red-400' },
     { id: 'progress', label: 'Your Progress', icon: TrendingUp, color: 'text-green-400' },
+    { id: 'video', label: 'Video Analysis', icon: Video, color: 'text-indigo-400' },
+    { id: 'competitions', label: 'Competitions', icon: Trophy, color: 'text-orange-400' },
     { id: 'settings', label: 'Settings', icon: Settings, color: 'text-purple-400' },
     { id: 'mentor', label: 'Contact Mentor', icon: MessageCircle, color: 'text-yellow-400' },
   ];
@@ -263,6 +272,221 @@ const Dashboard: React.FC<DashboardProps> = ({ user, isLoggedIn, onLogout, onHom
     </div>
   );
 
+  const renderVideoSection = () => (
+    <div className="space-y-6">
+      {/* Upload Video */}
+      <div className="bg-gray-800 rounded-xl p-6 border border-gray-700">
+        <h2 className="text-xl font-bold text-white mb-4 flex items-center">
+          <Video className="h-5 w-5 mr-2 text-indigo-400" />
+          Video Analysis
+        </h2>
+        <p className="text-gray-400 mb-6">Upload or record a video of your technique for personalized feedback from mentors</p>
+        
+        <div className="space-y-4">
+          {/* Upload Area */}
+          <div className="border-2 border-dashed border-gray-600 rounded-xl p-8 text-center hover:border-indigo-500 transition-colors">
+            <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-white mb-2">Upload Your Video</h3>
+            <p className="text-gray-400 mb-4">Drag and drop your video file or click to browse</p>
+            <button className="bg-indigo-500 text-white px-6 py-3 rounded-lg hover:bg-indigo-600 transition-colors">
+              Choose File
+            </button>
+            <p className="text-xs text-gray-500 mt-2">MP4, MOV, AVI up to 100MB</p>
+          </div>
+
+          {/* Record Video */}
+          <div className="bg-gray-700/50 rounded-xl p-6 border border-gray-600">
+            <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
+              <Play className="h-5 w-5 mr-2 text-green-400" />
+              Record New Video
+            </h3>
+            <p className="text-gray-400 mb-4">Record your technique directly from your device camera</p>
+            <button className="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition-colors">
+              Start Recording
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Recent Videos */}
+      <div className="bg-gray-800 rounded-xl p-6 border border-gray-700">
+        <h3 className="text-lg font-bold text-white mb-4">Recent Videos</h3>
+        <div className="space-y-4">
+          {[
+            { title: 'Badminton Serve Technique', date: '2 days ago', status: 'Analyzed', mentor: 'Sarah Chen' },
+            { title: 'Tennis Forehand Practice', date: '1 week ago', status: 'Pending', mentor: 'Mike Rodriguez' },
+            { title: 'Table Tennis Backhand', date: '2 weeks ago', status: 'Analyzed', mentor: 'Li Wei' }
+          ].map((video, index) => (
+            <div key={index} className="p-4 bg-gray-700/50 rounded-lg border border-gray-600">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <div className="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center">
+                    <Video className="h-6 w-6 text-indigo-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-white">{video.title}</h4>
+                    <p className="text-sm text-gray-400">Mentor: {video.mentor} • {video.date}</p>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                    video.status === 'Analyzed' 
+                      ? 'bg-green-500/20 text-green-400' 
+                      : 'bg-yellow-500/20 text-yellow-400'
+                  }`}>
+                    {video.status}
+                  </span>
+                  <button className="text-indigo-400 hover:text-indigo-300">
+                    <ExternalLink className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderCompetitionsSection = () => (
+    <div className="space-y-6">
+      {/* Upcoming Competitions */}
+      <div className="bg-gray-800 rounded-xl p-6 border border-gray-700">
+        <h2 className="text-xl font-bold text-white mb-4 flex items-center">
+          <Trophy className="h-5 w-5 mr-2 text-orange-400" />
+          Upcoming Competitions
+        </h2>
+        <p className="text-gray-400 mb-6">Discover and apply for upcoming sports competitions</p>
+        
+        <div className="space-y-4">
+          {[
+            {
+              name: 'National Badminton Championship 2024',
+              sport: 'Badminton',
+              date: 'March 15-20, 2024',
+              location: 'Delhi Sports Complex, New Delhi',
+              prize: '$10,000',
+              participants: '128 players',
+              deadline: 'February 28, 2024',
+              level: 'Intermediate to Advanced',
+              description: 'Annual national championship featuring top players from across the country. Categories include Men\'s Singles, Women\'s Singles, and Mixed Doubles.',
+              requirements: 'Valid sports license, minimum 2 years experience',
+              registrationFee: '$150'
+            },
+            {
+              name: 'Tennis Open Tournament',
+              sport: 'Tennis',
+              date: 'April 5-12, 2024',
+              location: 'Mumbai Tennis Club, Mumbai',
+              prize: '$15,000',
+              participants: '64 players',
+              deadline: 'March 20, 2024',
+              level: 'All Levels',
+              description: 'Open tennis tournament welcoming players of all skill levels. Separate categories for beginners, intermediate, and advanced players.',
+              requirements: 'Age 16+, basic tennis equipment',
+              registrationFee: '$100'
+            },
+            {
+              name: 'Table Tennis State Championship',
+              sport: 'Table Tennis',
+              date: 'May 10-15, 2024',
+              location: 'Chennai Indoor Stadium, Chennai',
+              prize: '$5,000',
+              participants: '96 players',
+              deadline: 'April 25, 2024',
+              level: 'Intermediate to Advanced',
+              description: 'State-level table tennis championship with multiple age categories and skill divisions.',
+              requirements: 'State resident, minimum 1 year experience',
+              registrationFee: '$75'
+            }
+          ].map((competition, index) => (
+            <div key={index} className="p-6 bg-gray-700/50 rounded-xl border border-gray-600">
+              <div className="flex items-start justify-between mb-4">
+                <div className="flex-1">
+                  <h3 className="text-lg font-bold text-white mb-2">{competition.name}</h3>
+                  <div className="flex items-center space-x-4 text-sm text-gray-400 mb-3">
+                    <span className="flex items-center">
+                      <Calendar className="h-4 w-4 mr-1" />
+                      {competition.date}
+                    </span>
+                    <span className="flex items-center">
+                      <MapPin className="h-4 w-4 mr-1" />
+                      {competition.location}
+                    </span>
+                    <span className="flex items-center">
+                      <DollarSign className="h-4 w-4 mr-1" />
+                      {competition.prize}
+                    </span>
+                    <span className="flex items-center">
+                      <Users className="h-4 w-4 mr-1" />
+                      {competition.participants}
+                    </span>
+                  </div>
+                  <p className="text-gray-300 mb-3">{competition.description}</p>
+                  <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <span className="text-gray-400">Level:</span>
+                      <span className="text-white ml-2">{competition.level}</span>
+                    </div>
+                    <div>
+                      <span className="text-gray-400">Registration Fee:</span>
+                      <span className="text-white ml-2">{competition.registrationFee}</span>
+                    </div>
+                    <div>
+                      <span className="text-gray-400">Requirements:</span>
+                      <span className="text-white ml-2">{competition.requirements}</span>
+                    </div>
+                    <div>
+                      <span className="text-gray-400">Application Deadline:</span>
+                      <span className="text-white ml-2">{competition.deadline}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center justify-between pt-4 border-t border-gray-600">
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm text-gray-400">Status:</span>
+                  <span className="px-2 py-1 bg-green-500/20 text-green-400 rounded text-xs">Open for Applications</span>
+                </div>
+                <button className="bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600 transition-colors flex items-center space-x-2">
+                  <ExternalLink className="h-4 w-4" />
+                  <span>Apply Now</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* My Applications */}
+      <div className="bg-gray-800 rounded-xl p-6 border border-gray-700">
+        <h3 className="text-lg font-bold text-white mb-4">My Applications</h3>
+        <div className="space-y-3">
+          {[
+            { competition: 'National Badminton Championship 2024', status: 'Applied', date: 'Jan 15, 2024' },
+            { competition: 'Tennis Open Tournament', status: 'Under Review', date: 'Jan 10, 2024' }
+          ].map((app, index) => (
+            <div key={index} className="p-4 bg-gray-700/50 rounded-lg border border-gray-600">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="font-semibold text-white">{app.competition}</h4>
+                  <p className="text-sm text-gray-400">Applied on {app.date}</p>
+                </div>
+                <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                  app.status === 'Applied' 
+                    ? 'bg-blue-500/20 text-blue-400' 
+                    : 'bg-yellow-500/20 text-yellow-400'
+                }`}>
+                  {app.status}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
   const renderContent = () => {
     switch (currentSection) {
       case 'profile':
@@ -271,6 +495,10 @@ const Dashboard: React.FC<DashboardProps> = ({ user, isLoggedIn, onLogout, onHom
         return renderDietSection();
       case 'progress':
         return renderProgressSection();
+      case 'video':
+        return renderVideoSection();
+      case 'competitions':
+        return renderCompetitionsSection();
       case 'settings':
         return renderSettingsSection();
       case 'mentor':

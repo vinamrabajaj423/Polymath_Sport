@@ -5,7 +5,7 @@
 
 html, body, #root {
   font-family: 'Inter', sans-serif;
-  background: #000000 !important;
+  background: #1a1a1a !important;
   min-height: 100vh;
 }
 /* Custom animations */
