@@ -3,45 +3,52 @@ import {
   User, 
   Trophy, 
   TrendingUp, 
-  Calendar, 
-  Target, 
   Apple, 
-  Clock, 
   Star,
-  ChevronRight,
-  Activity,
-  Award,
-  BookOpen,
   Settings,
   MessageCircle,
   LogOut,
-  X,
-  Home,
   Video,
   Upload,
   Play,
   ExternalLink,
   Users,
   MapPin,
-  DollarSign
+  DollarSign,
+  Calendar
 } from 'lucide-react';
 
 interface DashboardProps {
   user: { name: string; email: string } | null;
   isLoggedIn: boolean;
   onLogout: () => void;
-  onHomeClick: () => void;
 }
 
 type DashboardSection = 'profile' | 'diet' | 'progress' | 'settings' | 'mentor' | 'video' | 'competitions';
 
-const Dashboard: React.FC<DashboardProps> = ({ user, isLoggedIn, onLogout, onHomeClick }) => {
+const Dashboard: React.FC<DashboardProps> = ({ user, isLoggedIn, onLogout }) => {
   const [currentSection, setCurrentSection] = useState<DashboardSection>('profile');
 
-  // Demo data for non-logged in users
-  const demoUser = { name: 'Demo User', email: 'demo@example.com' };
-  const displayUser = user || demoUser;
-  const isDemo = !isLoggedIn || !user;
+  // If user is not logged in, show a message to log in
+  if (!isLoggedIn || !user) {
+    return (
+      <div className="min-h-screen bg-gray-900 text-white p-6">
+        <div className="max-w-4xl mx-auto bg-gray-800 rounded-xl p-8 text-center">
+          <h1 className="text-3xl font-bold mb-4">Welcome to Polymath Sports</h1>
+          <p className="text-gray-300 mb-8">Please log in to access your dashboard and training tools.</p>
+          <button 
+            onClick={() => window.location.href = '/#login'}
+            className="bg-[#FFA500] hover:bg-[#e69500] text-white font-bold py-3 px-6 rounded-lg transition-colors"
+          >
+            Go to Login Page
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // For logged-in users, show the full dashboard
+  const displayUser = user;
 
   const navigationItems = [
     { id: 'profile', label: 'Profile', icon: User, color: 'text-blue-400' },
@@ -68,7 +75,6 @@ const Dashboard: React.FC<DashboardProps> = ({ user, isLoggedIn, onLogout, onHom
             <div>
               <h3 className="text-lg font-semibold text-white">{displayUser.name}</h3>
               <p className="text-gray-400">{displayUser.email}</p>
-              {isDemo && <span className="text-xs text-gray-500">(Demo Mode)</span>}
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4 pt-4 border-t border-gray-700">
